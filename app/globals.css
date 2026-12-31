@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens: change colours here ---------- */
+:root {
+  --page: #fefefe;
+  --page-clear: rgba(254, 254, 254, 0); /* --page at 0% opacity, for the hero fade */
+  --green: #0f4026;
+  --green-logo: #0e3f25;
+  --sage: #7e9583;
+  --sage-promo: #809786;
+  --grey-text: #7f7f7f;
+  --grey-role: #919191;
+  --nav-pill: #f0f0f0;
+  --icon-pill: #eeeeee;
+  --tag-pill: #eff1f3;
+  --lime: #edffa7; /* also baked into icons/lime-small.svg and lime-large.svg */
+  --lime-2: #cfffa6;
+  --yellow: #ffeaa6;
+  --yellow-2: #feeaa6;
+  --pink: #ffa6d6;
+  --pink-2: #fea5d5;
+  --lavender: #a7affe;
+  --rule: rgba(169, 169, 169, 0.8);
+  --error: #b3261e;
+}
+
+/*
+ * --spacing is one design pixel, so `w-499` is 499px in the 1440px design.
+ * From 1024 to 1439 it shrinks with the page, and type follows down to a
+ * readable minimum. Below 1024 it is a plain pixel.
+ */
+@theme {
+  --spacing: 1px;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --spacing: min(1px, 100cqw / 1440);
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-clash), sans-serif;
+  --font-body: var(--font-poppins), sans-serif;
+
+  --color-page: var(--page);
+  --color-green: var(--green);
+  --color-green-logo: var(--green-logo);
+  --color-sage: var(--sage);
+  --color-sage-promo: var(--sage-promo);
+  --color-grey-text: var(--grey-text);
+  --color-grey-role: var(--grey-role);
+  --color-nav-pill: var(--nav-pill);
+  --color-icon-pill: var(--icon-pill);
+  --color-tag-pill: var(--tag-pill);
+  --color-lime-2: var(--lime-2);
+  --color-yellow: var(--yellow);
+  --color-yellow-2: var(--yellow-2);
+  --color-pink: var(--pink);
+  --color-pink-2: var(--pink-2);
+  --color-lavender: var(--lavender);
+  --color-rule: var(--rule);
+  --color-error: var(--error);
+
+  --text-12: clamp(11.7px, 12 * var(--spacing), 12px);
+  --text-14: clamp(13px, 14 * var(--spacing), 14px);
+  --text-15: clamp(13px, 15 * var(--spacing), 15px);
+  --text-16: clamp(14px, 16 * var(--spacing), 16px);
+  --text-18: clamp(15px, 18 * var(--spacing), 18px);
+  --text-20: clamp(17px, 20 * var(--spacing), 20px);
+  --text-24: clamp(18px, 24 * var(--spacing), 24px);
+  --text-30: 30px;
+  --text-32: clamp(24px, 32 * var(--spacing), 32px);
+  --text-36: clamp(27px, 36 * var(--spacing), 36px);
+  --text-52: 52px;
+  --text-64: 64px;
+  --text-96: calc(96 * var(--spacing));
+  --text-128: calc(128 * var(--spacing));
+
+  --leading-copy: 1.412;
+  --leading-body: 1.24;
+  --leading-big: 1.19;
+
+  --radius-6: calc(6.6 * var(--spacing));
+  --radius-10: calc(10 * var(--spacing));
+  --radius-15: calc(15 * var(--spacing));
+  --radius-24: calc(24 * var(--spacing));
+  --radius-30: calc(30 * var(--spacing));
+  --radius-32: calc(32 * var(--spacing));
+}
+
+@layer base {
+  html {
+    line-height: normal;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--green);
+    font-family: var(--font-clash), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a,
+  button {
+    transition:
+      opacity 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+}
+
+/* cqw units measure this box, so a visible scrollbar never causes overflow. */
+.page-root {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* Outline sits outside the glyphs: half of a 2px stroke shows past the fill. */
+.outline-text {
+  color: var(--page);
+  -webkit-text-stroke: 2px var(--green);
+  paint-order: stroke fill;
+  opacity: 0.5;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: normal;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/*
+ * The hero can dissolves into the page at the bottom. --can-reveal goes from
+ * 0 (as designed) to 1 (whole can) as it leaves the hero.
+ */
+.hero-can {
+  --can-reveal: 0;
+  mask-image: linear-gradient(
+    #000 calc(51.6% + 50% * var(--can-reveal)),
+    transparent calc(70.8% + 50% * var(--can-reveal))
+  );
+}
+
+/* Hidden until the opening sequence starts; shows by itself if it never does. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro]:not([data-ready]) {
+    opacity: 0;
+    animation: show-anyway 0s 4s forwards;
+  }
+}
+
+@keyframes show-anyway {
+  to {
+    opacity: 1;
+  }
+}
+
+/* GSAP moves these every frame, so CSS must not ease them as well. */
+[data-magnetic] {
+  transition-property: opacity, background-color, color, box-shadow;
+}
+
+.swap-in {
+  animation: swap-in 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* Lenis (smooth scrolling on desktop) */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
