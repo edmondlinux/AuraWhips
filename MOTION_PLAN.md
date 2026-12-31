@@ -29,6 +29,7 @@ is revealed in full. Everything else is quieter so this moment stands out.
 | Promo | Cans swing in and drift faster than the banner |
 | Subscribe | Letters rise, the rule draws itself, the round button pulls towards the mouse |
 | Phones and tablets | The can leaves over the right edge, passes the review off screen, and lands standing on the green panel |
+| 3D can | Loads after the opening, turns once to say hello, then spins and tips with the scroll and leans towards the mouse |
 | Buying | A small can flies into the cart, and the count bumps |
 
 ## Rules
@@ -46,3 +47,10 @@ is revealed in full. Everything else is quieter so this moment stands out.
 - `lib/flyToCart.ts`: the can that flies to the cart.
 - To switch all scroll motion off, remove `<HomeMotion>` from `app/page.tsx` and the
   `[data-intro]` rule from `app/globals.css`.
+
+## The 3D can
+
+- The model is code, in `lib/canScene.ts`. Its outline and lighting were matched to the design's photo.
+- The label is one flat image, `public/images/can-label.webp`, exported from `design/can-label.html`. Replace that image to change the can.
+- `public/images/can.webp` and `can-small.webp` are stills of the same model. Export them again when the label changes, or the still and the 3D can will not match.
+- The still image is used for reduced motion, data saver, no JavaScript and devices without 3D.

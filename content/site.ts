@@ -61,7 +61,9 @@ export const site = {
 
   hero: {
     outline: brand,
-    can: { src: "/images/hero-can.png", alt: "Green Ridged energy drink can" },
+    can: { src: "/images/can.webp", alt: "Green Ridged energy drink can" },
+    // The flat artwork wrapped around the 3D can; made from design/can-label.html.
+    canLabel: "/images/can-label.webp",
     limeSmall: "/icons/lime-small.svg",
     limeLarge: "/icons/lime-large.svg",
     tag: "Discover Our Exquisite Selections",

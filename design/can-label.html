@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  Flat artwork for the 3D can. It wraps once around the can: the middle is the front,
+  the left and right ends meet at the back.
+  To change the label, replace public/images/can-label.webp with any image of the same
+  proportions (3525 x 1962), or edit this file and export it at 2560 x 1425.
+-->
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Clash; font-weight: 400; src: url(../app/fonts/ClashDisplay-400.woff2); }
+  @font-face { font-family: Clash; font-weight: 600; src: url(../app/fonts/ClashDisplay-600.woff2); }
+  body { margin: 0; }
+  svg { display: block; width: 100vw; font-family: Clash; }
+</style>
+<svg viewBox="0 0 3525 1962" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="d" d="M508,290 L690,243 Q800,222 799,330 L793,560 Q787,625 700,645 L566,676 L567,332 Z M638,315 L638,603 L682,592 Q722,582 722,548 L723,326 Q723,294 692,302 Z" />
+    <g id="word" fill-rule="evenodd">
+      <path d="M45,402 L320,331 Q366,322 366,372 L364,488 Q362,540 292,556 L427,805 L304,733 L195,545 L195,752 L108,774 L112,440 Z M195,418 L195,519 L289,496 L289,394 Z" />
+      <path d="M368,322 L490,292 L488,692 L414,711 L414,356 Z" />
+      <use href="#d" />
+      <path d="M791,220 L1000,164 Q1054,152 1054,215 L1053,293 L981,313 L981,228 L899,250 L897,539 L980,517 L980,416 L930,430 L928,372 L1051,339 L1050,505 Q1046,560 1000,573 L890,602 Q828,614 828,565 L830,250 Z" />
+      <path d="M1044,152 L1290,88 L1255,153 L1172,176 L1170,290 L1243,270 L1210,335 L1170,346 L1170,466 L1292,433 L1327,480 L1099,543 L1100,192 Z" />
+      <use href="#d" x="791" y="-206" />
+    </g>
+    <g id="face">
+      <g id="depth" fill="#7b8c82"></g>
+      <use href="#word" fill="#e2e8e3" />
+      <g fill="#dfe7e1" font-size="35" transform="translate(885 688) rotate(-15.4)">
+        <line x1="0" x2="266" stroke="#e8cf86" stroke-width="24" stroke-linecap="round" />
+        <text x="-30" y="12" text-anchor="end" letter-spacing="13">ENERGY DRINK</text>
+        <text x="298" y="12" letter-spacing="17">RIDGED</text>
+      </g>
+      <g fill="#dfe7e1" transform="translate(110 1150)">
+        <g transform="scale(3.6)">
+          <rect width="9.8" height="9.8" rx="2.8" />
+          <path d="M12.6 2.8A2.8 2.8 0 0 1 15.4 0H19.6A2.8 2.8 0 0 1 22.4 2.8V9.8H15.4A2.8 2.8 0 0 1 12.6 7Z" />
+          <path d="M21 8.4H30.8A2.8 2.8 0 0 1 33.6 11.2V18.2A2.8 2.8 0 0 1 30.8 21H21Z" />
+          <path d="M9.8 22.4A2.8 2.8 0 0 1 12.6 19.6H22.4V29.4A2.8 2.8 0 0 1 19.6 32.2H12.6A2.8 2.8 0 0 1 9.8 29.4Z" />
+        </g>
+        <text x="150" y="52" font-size="56" font-weight="600" letter-spacing="9">RIDGED</text>
+        <text x="151" y="104" font-size="34" letter-spacing="8">ENERGY DRINK</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="3525" height="1962" fill="#1d3a29" />
+  <use href="#face" x="920" y="466" />
+  <use href="#face" x="-842.5" y="466" />
+  <use href="#face" x="2682.5" y="466" />
+</svg>
+<script>
+  // The letters' side: copies stepped to the right behind the face.
+  const depth = document.getElementById("depth");
+  for (let i = 1; i <= 19; i++) {
+    const copy = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    copy.setAttribute("href", "#word");
+    copy.setAttribute("x", i);
+    copy.setAttribute("y", -i * 0.1);
+    depth.append(copy);
+  }
+</script>

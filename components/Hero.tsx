@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { AccentBlock } from "./AccentBlock";
+import { Can3D } from "./Can3D";
 import { Lines } from "./Lines";
 import { OutlineText } from "./OutlineText";
 
@@ -30,15 +31,7 @@ export function Hero() {
         >
           <div data-intro="can" className="h-full">
             <div data-can-tilt className="relative h-full origin-[50%_56.1%] overflow-hidden">
-              <Image
-                src={hero.can.src}
-                alt={hero.can.alt}
-                width={4096}
-                height={2732}
-                preload
-                sizes="(min-width: 1440px) 1407px, (min-width: 1024px) 98vw, (min-width: 768px) 1266px, 252vw"
-                className="absolute top-[-0.08%] left-[-49.78%] h-full w-[203.27%] max-w-none"
-              />
+              <Can3D image={hero.can} label={hero.canLabel} />
             </div>
           </div>
         </div>

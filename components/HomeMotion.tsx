@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { useRef } from "react";
+import { canPose, drawCan } from "@/lib/canPose";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -305,6 +306,11 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
             // Uncovers the part of the can that dissolves into the page in the hero.
             "--can-reveal": gsap.utils.clamp(0, 1, desktop ? p / 0.14 : (p - 0.06) / 0.16),
           });
+          // Turns as it travels and slows to a stop facing forwards. Small screens hide
+          // part of the trip, so it turns twice there.
+          canPose.spin = Math.PI * 2 * (desktop ? 1 : 2) * (1 - (1 - p) ** 1.6);
+          canPose.tip = Math.sin(p * Math.PI) * 0.36;
+          drawCan();
           if (desktop) gsap.set(shadow, { opacity: gsap.utils.clamp(0, 1, (p - 0.86) / 0.14) });
         };
         measure();
@@ -375,8 +381,16 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
             y: gsap.quickTo(el, "y", options),
           }));
           const lean = (x: number, y: number) => {
-            turnY(x * 14);
-            turnX(y * -8);
+            // The 3D can really turns; the still image is only tilted.
+            turnY(canPose.live ? 0 : x * 14);
+            turnX(canPose.live ? 0 : y * -8);
+            gsap.to(canPose, {
+              leanY: x * 0.9,
+              leanX: y * 0.3,
+              ...options,
+              overwrite: "auto",
+              onUpdate: drawCan,
+            });
             layers.forEach((layer) => {
               layer.x(x * layer.depth);
               layer.y(y * layer.depth);
@@ -408,7 +422,10 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
             });
           });
 
-          return () => cleanups.forEach((cleanup) => cleanup());
+          return () => {
+            cleanups.forEach((cleanup) => cleanup());
+            canPose.leanX = canPose.leanY = 0;
+          };
         },
       );
     },
